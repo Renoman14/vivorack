@@ -4,6 +4,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: mac
+  cancel-in-progress: true
+env:
+  MACOSX_DEPLOYMENT_TARGET: '11.0'
 jobs:
   mac:
     strategy:

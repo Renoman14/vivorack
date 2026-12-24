@@ -3,6 +3,7 @@
 cd "$(dirname "$0")" || exit 1
 SRC="$PWD"; WORK="$HOME/Library/Caches/VivoRackBuild"; LOG="$HOME/Desktop/VivoRack_compilacion.txt"
 CMAKE_VER=3.30.5
+export MACOSX_DEPLOYMENT_TARGET=11.0     # tambien para las herramientas internas de JUCE
 fail() { echo; echo "No se pudo terminar: $1"; echo "Envia el archivo del Escritorio: VivoRack_compilacion.txt"; exit 1; }
 
 [ "$(uname)" = Darwin ] || { echo "Este script es para Mac."; exit 1; }
