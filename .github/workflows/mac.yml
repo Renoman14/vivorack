@@ -1,0 +1,47 @@
+name: Mac
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: JUCE
+        run: git clone --depth 1 -b 7.0.12 https://github.com/juce-framework/JUCE.git "$RUNNER_TEMP/JUCE"
+      - name: Compilar
+        run: |
+          sw_vers; clang --version
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR="$RUNNER_TEMP/JUCE" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64"
+          cmake --build build --target VivoRack -j "$(sysctl -n hw.ncpu)"
+      - name: Firmar y empaquetar
+        run: |
+          APP=build/VivoRack_artefacts/Release/VivoRack.app
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+          lipo -archs "$APP/Contents/MacOS/VivoRack"
+          plutil -p "$APP/Contents/Info.plist"
+          mkdir -p out/VivoRack_Mac && cp -R "$APP" LEEME_MAC.txt LICENSE.txt out/VivoRack_Mac/
+          ditto -c -k --keepParent out/VivoRack_Mac VivoRack_Mac.zip
+      - name: Abrir, matar y comprobar que vuelve
+        run: |
+          APP="$PWD/build/VivoRack_artefacts/Release/VivoRack.app"
+          open -n -a "$APP"; sleep 12
+          pgrep -fl VivoRack.app/Contents/MacOS || { echo "no abrio"; exit 1; }
+          screencapture -x abierto.png || true
+          PID=$(pgrep -f VivoRack.app/Contents/MacOS | while read p; do ps -o pid=,args= -p $p | grep -v -- --watch | awk '{print $1}'; done | head -1)
+          kill -9 "$PID"; sleep 12
+          pgrep -fl VivoRack.app/Contents/MacOS | grep -- --recover || { echo "no volvio"; exit 1; }
+          screencapture -x recuperado.png || true
+          cat "$HOME/Library/Application Support/VivoRack/log.txt" "$HOME/Library/Application Support/VivoRack/crash.txt" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VivoRack_Mac
+          path: |
+            VivoRack_Mac.zip
+            abierto.png
+            recuperado.png

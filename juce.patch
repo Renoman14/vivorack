@@ -1,0 +1,43 @@
+diff --git a/modules/juce_audio_devices/native/juce_ASIO_windows.cpp b/modules/juce_audio_devices/native/juce_ASIO_windows.cpp
+index ab6a2b6..03d3804 100644
+--- a/modules/juce_audio_devices/native/juce_ASIO_windows.cpp
++++ b/modules/juce_audio_devices/native/juce_ASIO_windows.cpp
+@@ -913,10 +913,18 @@ private:
+ 
+         if (granularity >= 0)
+         {
+-            granularity = jmax (16, (int) granularity);
++            // VivoRack: offer every size the driver accepts, in steps no finer than 8 samples
++            const int unit = jmax (1, (int) granularity);
++            const int step = granularity > 0 ? unit * ((7 + unit) / unit) : 0;
+ 
+-            for (int i = jmax ((int) (minSize + 15) & ~15, (int) granularity); i <= jmin (6400, (int) maxSize); i += granularity)
+-                bufferSizes.addIfNotAlreadyThere (granularity * (i / granularity));
++            for (int i = (int) minSize; i <= jmin (6400, (int) maxSize); i += step)
++            {
++                bufferSizes.addIfNotAlreadyThere (i);
++                if (step == 0) break;
++            }
++
++            if (maxSize <= 6400)
++                bufferSizes.addIfNotAlreadyThere ((int) maxSize);
+         }
+         else if (granularity < 0)
+         {
+diff --git a/modules/juce_gui_basics/native/juce_Windowing_windows.cpp b/modules/juce_gui_basics/native/juce_Windowing_windows.cpp
+index f898fa3..4908bce 100644
+--- a/modules/juce_gui_basics/native/juce_Windowing_windows.cpp
++++ b/modules/juce_gui_basics/native/juce_Windowing_windows.cpp
+@@ -1494,7 +1494,11 @@ private:
+             if (output->WaitForVBlank() == S_OK)
+                 triggerAsyncUpdate();
+             else
+-                Thread::sleep (1);
++            {
++                // VivoRack: keep repainting when the display can't report its refresh
++                Thread::sleep (16);
++                triggerAsyncUpdate();
++            }
+         }
+     }
+ 

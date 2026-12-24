@@ -1,0 +1,6 @@
+JUCE:  git clone -b 7.0.12 https://github.com/juce-framework/JUCE   y luego   git apply juce.patch
+ASIO:  git clone https://github.com/audiosdk/asio
+Linux (MinGW-w64):
+cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=$PWD/mingw.cmake -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR=/ruta/JUCE -DASIO_DIR=/ruta/asio
+ninja -C build VivoRack
+Mac: el codigo contempla Audio Units, pero todavia no se ha compilado ni probado alli.

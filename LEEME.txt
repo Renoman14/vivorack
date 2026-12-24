@@ -1,0 +1,66 @@
+VIVORACK 0.4 (version de prueba) - Windows 10/11 de 64 bits
+
+INSTALAR
+No se instala. Copia VivoRack.exe a una carpeta y abrelo.
+Windows puede avisar que el editor es desconocido, porque el archivo no esta firmado:
+"Mas informacion" > "Ejecutar de todas formas".
+
+PRIMEROS PASOS
+1. Audio: elige tu interfaz ASIO, la frecuencia y el buffer.
+2. Buscar plugins: revisa la carpeta VST3 estandar. Cada plugin se prueba aparte.
+3. En la cadena, elige entrada y salida, y pulsa "+ Plugin".
+   Clic en el nombre: abre el plugin. Clic en ACTIVO: bypass. "...": mas opciones.
+4. Entrada LTC: elige el canal por donde llega el timecode.
+5. Ajusta los plugins y pulsa "Nueva escena". Escribe su hora LTC, o pulsa
+   "Tomar LTC actual". 
+6. Para cambiar una escena: seleccionala, ajusta y pulsa "Actualizar".
+   "IR" (o doble clic) la dispara a mano.
+7. MODO SHOW bloquea la edicion. Guarda la sesion antes de activarlo.
+
+SAFE
+Boton SAFE de la cadena: ninguna escena la toca (ganancia, mute ni plugins).
+SAFE dentro de un plugin: las escenas no tocan ese plugin.
+
+ALCANCE DE UNA ESCENA
+Selecciona la escena y pulsa "Alcance...". Solo cambia lo marcado.
+"Actualizar" guarda los valores actuales y respeta el alcance.
+Al eliminar una cadena o un plugin, tambien se quita de todas las escenas.
+
+MIDI
+Boton MIDI: elige que entradas se usan y mira el ultimo mensaje recibido.
+En cada escena eliges Nota, CC o Programa, numero (0 a 127) y canal, o usas "Aprender MIDI".
+Los programas se cuentan desde 0: si tu equipo los numera desde 1, resta 1.
+Un CC dispara con cualquier valor mayor que 0. Varias escenas pueden compartir mensaje.
+
+COMO SIGUE EL TIMECODE
+Cada escena se dispara al pasar por su hora. Dos escenas pueden tener la misma hora.
+Si entras a mitad del show o el LTC retrocede, se aplican juntas todas las anteriores,
+en orden, para que cada cadena quede como debia. Si el LTC se corta, nada cambia.
+
+CARGA Y CORTES
+Carga: promedio del tiempo de cada bloque. Pico: el peor bloque reciente.
+Cortes: bloques que tardaron mas que su tiempo. Clic en ese texto: contador a cero.
+Cada plugin muestra su propio porcentaje; log.txt anota cual peso mas en cada corte.
+Usa una cadena por canal: cada cadena puede ir en su propio nucleo.
+Pon entrada y salida en Mono si el canal es mono: gasta cerca de la mitad.
+
+Colchon de seguridad (en Audio): suma un buffer de latencia y tolera picos de los plugins.
+
+SI ALGO FALLA
+- Plugin que falla procesando audio: se aisla y el audio pasa directo, sin ese plugin.
+  Usa "..." > "Recargar plugin".
+- Programa que se cierra: vuelve a abrirse solo con la ultima sesion y escena.
+  Hay silencio mientras cargan los plugins.
+- Tres cierres en un minuto: abre en modo seguro, sin plugins.
+Los registros estan en %APPDATA%\VivoRack (log.txt y crash.txt).
+
+LIMITES DE ESTA VERSION
+- Una escena guarda parametros, bypass, ganancia y mute. No guarda lo que un plugin
+  no publica como parametro, por ejemplo un archivo de impulso cargado.
+- Las cadenas se reparten entre nucleos, pero los plugins de una misma cadena
+  van uno tras otro en el mismo nucleo.
+- No compensa la latencia entre cadenas distintas.
+- Solo VST3 de 64 bits.
+
+LICENCIA: GPLv3. Usa JUCE 7 y el SDK de ASIO de Steinberg bajo GPLv3.
+ASIO y VST son marcas de Steinberg Media Technologies GmbH.

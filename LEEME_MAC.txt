@@ -1,0 +1,25 @@
+VIVORACK 0.5 PARA MAC (primera version de prueba, macOS 11 o posterior, Intel y Apple)
+
+CREAR LA APP
+1. Descomprime esta carpeta en Descargas.
+2. Abre la app Terminal, escribe  bash  y un espacio, arrastra el archivo Crear_Mac.sh
+   a la ventana y pulsa Enter.
+3. Si Apple pide instalar las "Command Line Tools", acepta, espera a que terminen y
+   repite el paso 2. No hace falta Xcode completo.
+4. Al terminar, VivoRack se abre solo y queda en Aplicaciones.
+5. Permite el uso del microfono: macOS llama asi a todas las entradas de audio.
+Necesita internet la primera vez.
+
+SI FALLA
+Envia el archivo del Escritorio: VivoRack_compilacion.txt
+
+DIFERENCIAS CON WINDOWS
+- Usa CoreAudio: elige tu interfaz en Audio. No hace falta driver ASIO.
+- Lee plugins VST3 y Audio Units. Pulsa "Buscar plugins" antes de abrir una sesion de Windows:
+  asi encuentra aqui los mismos plugins.
+- En una Mac con chip Apple, los plugins deben ser para Apple. Si solo tienes versiones Intel:
+  clic derecho en VivoRack > Obtener informacion > Abrir con Rosetta.
+- Los registros estan en ~/Library/Application Support/VivoRack
+
+El uso de escenas, LTC, Safe, alcance y MIDI es igual que en Windows.
+LICENCIA: GPLv3.

@@ -1,0 +1,4 @@
+* text=auto
+juce.patch -text
+LEEME.txt -text
+*.sh text eol=lf
